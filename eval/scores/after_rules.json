@@ -1,0 +1,262 @@
+{
+  "label": "after_rules",
+  "defects_sha": "715df2c223df",
+  "time": "2026-11-19T10:19:56",
+  "overall": {
+    "recall": 0.9952,
+    "precision": 0.9964,
+    "expected": 15099,
+    "detected": 15081,
+    "tp": 15027
+  },
+  "per_type": {
+    "NO_STATEMENT_FOR_CUSTOMER": {
+      "expected": 15,
+      "detected": 15,
+      "tp": 15,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "MISSING_PERIOD": {
+      "expected": 79,
+      "detected": 95,
+      "tp": 79,
+      "recall": 1.0,
+      "precision": 0.8316,
+      "stage": "clean"
+    },
+    "WHITESPACE": {
+      "expected": 34,
+      "detected": 37,
+      "tp": 34,
+      "recall": 1.0,
+      "precision": 0.9189,
+      "stage": "clean"
+    },
+    "PROVINCE_VARIANT": {
+      "expected": 139,
+      "detected": 139,
+      "tp": 139,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "INCOME_OUTLIER": {
+      "expected": 20,
+      "detected": 20,
+      "tp": 20,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "TEXT_IN_NUMERIC": {
+      "expected": 86,
+      "detected": 86,
+      "tp": 86,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "PHONE_FORMAT": {
+      "expected": 96,
+      "detected": 94,
+      "tp": 94,
+      "recall": 0.9792,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "MIXED_DATE_FORMAT": {
+      "expected": 2159,
+      "detected": 2138,
+      "tp": 2138,
+      "recall": 0.9903,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "AMOUNT_FORMAT": {
+      "expected": 2217,
+      "detected": 2218,
+      "tp": 2216,
+      "recall": 0.9995,
+      "precision": 0.9991,
+      "stage": "clean"
+    },
+    "THAI_TEXT_DATE": {
+      "expected": 900,
+      "detected": 900,
+      "tp": 900,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "MISSING_VALUE": {
+      "expected": 869,
+      "detected": 868,
+      "tp": 868,
+      "recall": 0.9988,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "ID_FORMAT": {
+      "expected": 44,
+      "detected": 44,
+      "tp": 44,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "BUDDHIST_YEAR": {
+      "expected": 1600,
+      "detected": 1584,
+      "tp": 1584,
+      "recall": 0.99,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "ZERO_INCOME": {
+      "expected": 9,
+      "detected": 9,
+      "tp": 9,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "DUPLICATE_KEY": {
+      "expected": 59,
+      "detected": 59,
+      "tp": 59,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "NAME_FORMAT": {
+      "expected": 13,
+      "detected": 13,
+      "tp": 13,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "INVALID_EMAIL": {
+      "expected": 8,
+      "detected": 8,
+      "tp": 8,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "INCOME_MISMATCH_VS_STATEMENT": {
+      "expected": 8,
+      "detected": 7,
+      "tp": 7,
+      "recall": 0.875,
+      "precision": 1.0,
+      "stage": "relationship"
+    },
+    "STATUS_VARIANT": {
+      "expected": 765,
+      "detected": 766,
+      "tp": 765,
+      "recall": 1.0,
+      "precision": 0.9987,
+      "stage": "clean"
+    },
+    "FK_FORMAT": {
+      "expected": 528,
+      "detected": 528,
+      "tp": 527,
+      "recall": 0.9981,
+      "precision": 0.9981,
+      "stage": "clean"
+    },
+    "ORPHAN_FK": {
+      "expected": 115,
+      "detected": 115,
+      "tp": 115,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "MERCHANT_NAME_VARIANT": {
+      "expected": 3708,
+      "detected": 3712,
+      "tp": 3706,
+      "recall": 0.9995,
+      "precision": 0.9984,
+      "stage": "clean"
+    },
+    "DUPLICATE_TXN": {
+      "expected": 357,
+      "detected": 344,
+      "tp": 337,
+      "recall": 0.944,
+      "precision": 0.9797,
+      "stage": "clean"
+    },
+    "AMOUNT_OUTLIER": {
+      "expected": 54,
+      "detected": 54,
+      "tp": 54,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "TXN_BEFORE_ACCOUNT_OPEN": {
+      "expected": 30,
+      "detected": 29,
+      "tp": 29,
+      "recall": 0.9667,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "MIXED_PERIOD_FORMAT": {
+      "expected": 970,
+      "detected": 970,
+      "tp": 970,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "NET_NE_GROSS_MINUS_DEDUCTIONS": {
+      "expected": 76,
+      "detected": 76,
+      "tp": 76,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "EMPLOYER_NAME_VARIANT": {
+      "expected": 84,
+      "detected": 84,
+      "tp": 84,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "PAYMENT_BEFORE_STATEMENT": {
+      "expected": 14,
+      "detected": 13,
+      "tp": 13,
+      "recall": 0.9286,
+      "precision": 1.0,
+      "stage": "clean"
+    },
+    "BALANCE_MISMATCH_VS_TXN": {
+      "expected": 37,
+      "detected": 50,
+      "tp": 32,
+      "recall": 0.8649,
+      "precision": 0.64,
+      "stage": "relationship"
+    },
+    "OVERPAYMENT_OUTLIER": {
+      "expected": 6,
+      "detected": 6,
+      "tp": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "stage": "clean"
+    }
+  }
+}
