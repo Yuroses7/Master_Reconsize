@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จำลอง flow Patch Exp Data</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5f6b7a;--line:#d5dbe3;--gcp:#2f6fdb;--gcp-bg:#e8f0fd;--hw:#c46a00;--hw-bg:#fdf0dc;--ok:#1f8a4c;--ok-bg:#dff3e6;--hot:#d6336c;--hot-bg:#fde4ee;--code:#eef1f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1b222b;--ink:#e6ebf1;--muted:#9aa6b5;--line:#313b48;--gcp:#7aa7ff;--gcp-bg:#1b2a47;--hw:#f0a64a;--hw-bg:#40301a;--ok:#5fd08d;--ok-bg:#183626;--hot:#ff7aa8;--hot-bg:#4a1f31;--code:#232c37}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1b222b;--ink:#e6ebf1;--muted:#9aa6b5;--line:#313b48;--gcp:#7aa7ff;--gcp-bg:#1b2a47;--hw:#f0a64a;--hw-bg:#40301a;--ok:#5fd08d;--ok-bg:#183626;--hot:#ff7aa8;--hot-bg:#4a1f31;--code:#232c37}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.mono,code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+.zones{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+@media (max-width:720px){.zones{grid-template-columns:1fr}}
+.zone{border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px 12px;background:var(--surface)}
+.zone h2{font-size:.9rem;margin:0 0 8px}
+.zone.gcp h2{color:var(--gcp)}.zone.hw h2{color:var(--hw)}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.node{border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;font-size:.82rem;line-height:1.35;color:var(--muted);transition:background .2s,border-color .2s,color .2s}
+.node b{display:block;color:var(--ink);font-weight:600}
+.gcp .node.on{background:var(--gcp-bg);border-color:var(--gcp);color:var(--ink)}
+.hw .node.on{background:var(--hw-bg);border-color:var(--hw);color:var(--ink)}
+.rail{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 10px}
+.rail button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.rail button.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.rail button.cur{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel h3{margin:0 0 6px;font-size:1.1rem}
+.fn{display:inline-block;background:var(--code);border-radius:6px;padding:2px 8px;font-size:.85rem;margin:0 0 8px;word-break:break-all}
+.panel p{margin:0 0 10px;max-width:70ch}
+.lbl{font-size:.82rem;color:var(--muted);margin:12px 0 4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.85rem;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 9px;text-align:left;white-space:nowrap}
+th{background:var(--code);font-weight:600}
+tr.chg td{background:var(--hot-bg)}tr.same td{color:var(--muted)}tr.new td{background:var(--ok-bg)}
+pre{background:var(--code);border-radius:8px;padding:10px 12px;margin:0;font-size:.82rem;line-height:1.5;overflow-x:auto;white-space:pre}
+.enc{color:var(--hot)}.dec{color:var(--ok)}
+.ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctl button{font:inherit;padding:8px 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.ctl button.primary{background:var(--ink);color:var(--bg)}
+.ctl button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--gcp);outline-offset:2px}
+.note{font-size:.88rem;color:var(--muted);margin-top:10px}
+.legend span{display:inline-block;padding:1px 8px;border-radius:6px;margin-right:6px;font-size:.8rem;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>จำลอง flow: Patch Exp Data</h1>
+<p class="sub">กดถัดไปเพื่อดูว่าข้อมูลผ่านฟังก์ชันไหนและเปลี่ยนรูปอย่างไร (ข้อมูลในหน้านี้เป็นตัวอย่างสมมติ)</p>
+
+<div class="zones">
+  <div class="zone gcp"><h2>GCP</h2><div class="nodes" id="gcpNodes"></div></div>
+  <div class="zone hw"><h2>Huawei Cloud: RN+ DB</h2><div class="nodes" id="hwNodes"></div></div>
+</div>
+
+<div class="rail" id="rail" aria-label="เลือกขั้นตอน"></div>
+
+<section class="panel" aria-live="polite">
+  <h3 id="title"></h3>
+  <div class="fn mono" id="fn"></div>
+  <p id="desc"></p>
+  <div id="data"></div>
+</section>
+
+<div class="ctl">
+  <button id="prev">ย้อนกลับ</button>
+  <button id="next" class="primary">ถัดไป</button>
+  <button id="play">เล่นอัตโนมัติ</button>
+  <button id="reset">เริ่มใหม่</button>
+</div>
+</main>
+
+<script>
+var NODES={
+ gcp:[["jsch","Job Schedule","Data Platform"],["exp","export_encrypt.py","Export + Encrypt"],["bkt","Landing Bucket","GCS"],["csch","Cloud Scheduler","patch-exp-daily"],["wf","Cloud Workflows","patch_exp_data.yaml"],["job","Cloud Run Job","loader/main.py"],["sec","Secret Manager","GPG key, DB user/pass"]],
+ hw:[["stg","STG Table","stg_patch_exp_date"],["proc","DB Procedure","sp_patch_exp_date"],["main","loyalty_data","ตารางจริง"],["his","History","loyalty_data_history"]]
+};
+var SRC=[["C001","2026-12-31"],["C002","2027-01-31"],["C003","2027-02-28"]];
+var BEFORE=[["C001","2026-11-30"],["C002","2027-01-31"],["C003","2026-12-15"],["C004","2027-06-30"]];
+var BATCH="patch_exp_date_20261201_020000";
+var ENC="-----BEGIN PGP MESSAGE-----\n\nhQIMA7x2Qe9fK1pJAQ//Zs8vN3\u2026\n9aT0wLq+Rk4uYh1cXb7dEoPm2s\u2026\n-----END PGP MESSAGE-----";
+
+function tbl(head,rows,cls){
+  var h="<div class='scroll'><table><tr>"+head.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>";
+  rows.forEach(function(r,i){var c=cls&&cls[i]?" class='"+cls[i]+"'":"";h+="<tr"+c+">"+r.map(function(x){return "<td>"+x+"</td>"}).join("")+"</tr>"});
+  return h+"</table></div>";
+}
+function pre(t,c){return "<pre class='mono "+(c||"")+"'>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>"}
+function lbl(t){return "<div class='lbl'>"+t+"</div>"}
+
+var STEPS=[
+{t:"ตั้งเวลาเริ่มงานฝั่ง Data Platform",f:"Job Schedule (Start)",n:["jsch","exp"],
+ d:"ถึงเวลาที่ตั้งไว้ ตัว schedule เรียกสคริปต์ export ขั้นนี้ยังไม่มีข้อมูลเคลื่อนที่ เป็นแค่สัญญาณเริ่มงาน",
+ x:function(){return "<div class='note'>ข้อมูลยังอยู่ใน BigQuery ที่ตาราง patch_exp_date</div>"}},
+{t:"ดึงข้อมูลออกมาเป็นไฟล์ CSV",f:"export_encrypt.py \u2192 main()  (bigquery.Client().query(QUERY))",n:["exp"],
+ d:"query ข้อมูลจาก BigQuery แล้วเขียนเป็นไฟล์ CSV ชั่วคราว ตอนนี้ข้อมูลยังเป็นข้อความธรรมดาที่ใครเปิดก็อ่านได้",
+ x:function(){return lbl("ไฟล์ patch_exp_date_20261201_020000.csv (plaintext)")+tbl(["card_id","new_exp_date"],SRC)}},
+{t:"เข้ารหัสไฟล์ด้วย GPG public key",f:"subprocess.run([\"gpg\", \"--encrypt\", \"--recipient\", GPG_RECIPIENT, csv_path])",n:["exp"],
+ d:"ใช้ public key เข้ารหัส ได้ไฟล์ .gpg ส่วนไฟล์ CSV เดิมอยู่แค่ในโฟลเดอร์ชั่วคราวและถูกลบเมื่อจบ",
+ x:function(){return lbl("ข้อมูลเปลี่ยนจากข้อความอ่านได้ เป็น ciphertext")+pre(ENC,"enc")}},
+{t:"อัปโหลดขึ้น Landing Bucket",f:"blob.upload_from_filename(csv_path + \".gpg\")",n:["exp","bkt"],
+ d:"ไฟล์ที่เข้ารหัสแล้วถูกวางไว้ใน bucket เพื่อรอฝั่ง RN+ มาหยิบ ถึงจะมีคนเข้าถึง bucket ได้ก็อ่านเนื้อหาไม่ได้",
+ x:function(){return lbl("สิ่งที่อยู่ใน bucket")+pre("gs://my-landing-bucket/exports/\n  "+BATCH+".csv.gpg","")}},
+{t:"Cloud Scheduler สั่ง Workflow",f:"patch-exp-daily \u2192 POST workflowexecutions.googleapis.com/.../executions",n:["csch","wf"],
+ d:"ตั้งไว้ทุกวัน 02:00 เวลาไทย Scheduler เรียก Workflows API เพื่อเริ่ม execution ใหม่",
+ x:function(){return "<div class='note'>ส่งแค่คำสั่งเริ่มงาน ไม่มีข้อมูลลูกค้าไหลผ่านขั้นนี้</div>"}},
+{t:"Workflow สั่ง Cloud Run Job",f:"patch_exp_data.yaml \u2192 step run_loader (googleapis.run.v2.projects.locations.jobs.run)",n:["wf","job"],
+ d:"Workflow เป็นแค่ผู้ประสานงาน มันสั่งให้ Job ชื่อ patch-exp-loader เริ่มทำงาน และ retry ได้สูงสุด 2 ครั้งถ้าเรียกไม่สำเร็จ",
+ x:function(){return "<div class='note'>Workflow เองไม่รัน GPG หรือต่อฐานข้อมูล งานหนักทั้งหมดอยู่ใน Job</div>"}},
+{t:"ดึงไฟล์ล่าสุดจาก bucket",f:"loader/main.py \u2192 get_latest_file(tmp)",n:["job","bkt"],
+ d:"ไล่ดูไฟล์ .gpg ใน exports/ เลือกไฟล์ที่อัปเดตล่าสุด ดาวน์โหลดลง disk ชั่วคราว และตั้ง batch_id จากชื่อไฟล์",
+ x:function(){return lbl("ผลลัพธ์")+pre("object   = exports/"+BATCH+".csv.gpg\nbatch_id = "+BATCH,"")}},
+{t:"ถอดรหัสไฟล์",f:"main.py \u2192 secret(\"gpg-private-key\"), decrypt(tmp, enc_path)",n:["job","sec"],
+ d:"ดึง private key และ passphrase จาก Secret Manager นำเข้า gpg ในโฟลเดอร์ชั่วคราว ลบไฟล์ key ทิ้งทันที แล้วถอดรหัส",
+ x:function(){return lbl("ก่อน")+pre(ENC,"enc")+lbl("หลังถอดรหัส")+tbl(["card_id","new_exp_date"],SRC)}},
+{t:"โหลดข้อมูลเข้า STG Table",f:"main.py \u2192 load_and_run()  DELETE ... WHERE batch_id; executemany(INSERT ...)",n:["job","stg"],
+ d:"ลบของ batch เดิมก่อน (ทำให้รันซ้ำได้) แล้ว insert ทีละก้อน ก้อนละ 5,000 แถว ยังไม่แตะตารางจริง",
+ x:function(){return lbl("stg_patch_exp_date")+tbl(["batch_id","card_id","new_exp_date"],SRC.map(function(r){return ["\u2026"+BATCH.slice(-15),r[0],r[1]]}),["new","new","new"])}},
+{t:"สั่งรัน stored procedure",f:"cur.callproc(\"sp_patch_exp_date\", (batch_id,))",n:["job","proc","stg"],
+ d:"นี่คือขั้น Trigger Proc ฝั่ง Python ส่งแค่ชื่อ procedure กับ batch_id ไปที่ DB ที่เหลือทำในฐานข้อมูลทั้งหมด",
+ x:function(){return pre("CALL sp_patch_exp_date('"+BATCH+"');","")}},
+{t:"Procedure เก็บประวัติแล้วอัปเดต",f:"sp_patch_exp_date  START TRANSACTION \u2192 INSERT history \u2192 UPDATE loyalty_data \u2192 COMMIT",n:["proc","stg","his","main"],
+ d:"อ่าน STG เทียบกับตารางจริง เฉพาะแถวที่วันหมดอายุต่างกันจะถูกบันทึกลง history ก่อน แล้วค่อยอัปเดต ทั้งหมดอยู่ใน transaction เดียว",
+ x:function(){
+  var after=[["C001","2026-12-31"],["C002","2027-01-31"],["C003","2027-02-28"],["C004","2027-06-30"]];
+  return lbl("loyalty_data ก่อน \u2192 หลัง (สีชมพู = ถูกแก้)")+
+   tbl(["card_id","exp_date ก่อน","exp_date หลัง"],after.map(function(r,i){return [r[0],BEFORE[i][1],r[1]]}),["chg","same","chg","same"])+
+   lbl("loyalty_data_history (แถวใหม่)")+
+   tbl(["card_id","old_exp_date","new_exp_date"],[["C001","2026-11-30","2026-12-31"],["C003","2026-12-15","2027-02-28"]],["new","new"])+
+   "<div class='note'>C002 วันเดิมตรงกับของใหม่ จึงไม่ถูกแก้และไม่มี log ส่วน C004 ไม่อยู่ในไฟล์ จึงไม่ถูกแตะ</div>"}},
+{t:"จบงาน",f:"patch_exp_data.yaml \u2192 step done  return \"patch exp data completed\"",n:["wf"],
+ d:"Job จบโดยไม่มี error Workflow จึงจบตาม ถ้าขั้นไหนพัง Job จะ fail แล้ว transaction ถูก rollback ข้อมูลจริงจะไม่เปลี่ยนครึ่งๆ กลางๆ",
+ x:function(){return "<div class='note'>ผลรวม: อ่านไฟล์ 3 แถว, แก้ข้อมูลจริง 2 แถว, เขียน history 2 แถว</div>"}}
+];
+
+var cur=0,timer=null;
+function mk(id,zone){NODES[zone].forEach(function(n){var d=document.createElement("div");d.className="node";d.id="n_"+n[0];d.innerHTML="<b>"+n[1]+"</b>"+n[2];document.getElementById(id).appendChild(d)})}
+mk("gcpNodes","gcp");mk("hwNodes","hw");
+var rail=document.getElementById("rail");
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-label","ขั้นที่ "+(i+1)+": "+s.t);b.onclick=function(){stop();go(i)};rail.appendChild(b)});
+
+function go(i){
+  cur=Math.max(0,Math.min(STEPS.length-1,i));var s=STEPS[cur];
+  document.querySelectorAll(".node").forEach(function(n){n.classList.remove("on")});
+  s.n.forEach(function(id){document.getElementById("n_"+id).classList.add("on")});
+  document.getElementById("title").textContent=(cur+1)+". "+s.t;
+  document.getElementById("fn").textContent=s.f;
+  document.getElementById("desc").textContent=s.d;
+  document.getElementById("data").innerHTML=s.x();
+  Array.prototype.forEach.call(rail.children,function(b,k){b.className=k<cur?"done":k===cur?"cur":""});
+  document.getElementById("prev").disabled=cur===0;
+  document.getElementById("next").disabled=cur===STEPS.length-1;
+}
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById("play").textContent="เล่นอัตโนมัติ"}}
+document.getElementById("next").onclick=function(){stop();go(cur+1)};
+document.getElementById("prev").onclick=function(){stop();go(cur-1)};
+document.getElementById("reset").onclick=function(){stop();go(0)};
+document.getElementById("play").onclick=function(){
+  if(timer){stop();return}
+  if(cur===STEPS.length-1)go(0);
+  document.getElementById("play").textContent="หยุด";
+  timer=setInterval(function(){if(cur>=STEPS.length-1){stop();return}go(cur+1)},3200);
+};
+go(0);
+</script>
+</body>
+</html>
